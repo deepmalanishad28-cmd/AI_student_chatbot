@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Login</title>
+    <style>
+        body {background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display:flex; justify-content:center; align-items:center; min-height:100vh; font-family:Poppins;}
+        .container {background:white; padding:40px; border-radius:20px; width:400px; box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+        input {width:100%; padding:10px; margin:8px 0; border:1px solid #ddd; border-radius:8px;}
+        button {width:100%; padding:12px; background:#667eea; color:white; border:none; border-radius:8px; cursor:pointer;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Student Login</h2>
+    <form method="POST">
+        <input type="text" name="roll" placeholder="Roll Number" required>
+        <button type="submit">Login</button>
+    </form>
+    <p style="text-align:center; margin-top:15px;">New user? <a href="/register">Register</a></p>
+</div>
+</body>
+</html>

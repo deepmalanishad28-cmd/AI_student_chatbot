@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Chatbot</title>
+    <style>
+        body {font-family: Arial; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display:flex; justify-content:center; align-items:center; height:100vh;}
+       .container {background:white; padding:30px; border-radius:20px; width:400px; box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+        h2 {text-align:center;}
+       .btn {display:block; width:100%; padding:12px; margin:10px 0; border:none; border-radius:10px; background:#667eea; color:white; font-size:16px; cursor:pointer;}
+       .btn:hover {background:#764ba2;}
+        #result {margin-top:20px; padding:15px; background:#f0f0f0; border-radius:10px; display:none;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Welcome to Student Chatbot 🤖</h2>
+    <p>Login Successful! Niche se pucho 👇</p>
+    
+    <button class="btn" onclick="ask('attendance')">What is my Attendance?</button>
+
+    <button class="btn" onclick="ask('fees')">>What is my Fees Status?</button>
+
+    <button class="btn" onclick="ask('timetable')">Show my Timetable</button>
+    
+    <button class="btn" onclick="ask('marks')">What are my Marks?</button>
+    
+    <div id="result"></div>
+    
+    <br><a href="/logout">Logout</a>
+</div>
+
+<script>
+function ask(type){
+    fetch('/ask', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'question=' + type
+    })
+   .then(res => res.text())
+   .then(data => {
+        document.getElementById('result').style.display = 'block';
+        document.getElementById('result').innerHTML = data;
+    });
+}
+</script>
+</body>
+</html>
