@@ -15,7 +15,7 @@ An AI-powered interactive chatbot designed for students to answer queries and as
 ![Login](static/login.png)
 
 ### 2. Registration Page
-![Register](static/register.png)
+![Registration](static/registration.png)
 
 ### 3. Chatbot Interface
 ![Chatbot](static/chatbot.png)
